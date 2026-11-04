@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.jsx';
+import CalendarPanel from '../../components/CalendarPanel.astro';
+import EventCard from '../../components/EventCard.astro';
+import { weeklySchedule, getUpcomingEvents } from '../../data/events.js';
+
+const upcomingEvents = getUpcomingEvents();
+const facebookEventsUrl = 'https://www.facebook.com/advancedactionsports/upcoming_hosted_events';
+---
+<BaseLayout
+  title="Events | Advanced Action Sports"
+  description="Upcoming airsoft events, milsim games, open play, and special events at Advanced Action Sports in Webster and Granville, Massachusetts."
+  canonical="https://www.advancedactionsports.com/events/"
+  ogTitle="Events | Advanced Action Sports"
+  ogDescription="Upcoming events, milsim games, and open play at Advanced Action Sports."
+>
+<PageHero
+  title="EVENTS"
+  btnUrl="#upcoming"
+  btnText="See Upcoming Events"
+  bgImg="airsoft-team-barricade-advance.avif"
+  bgAlt="Airsoft players advancing together behind a field barricade"
+/>
+
+<section class="page-content">
+  <div class="container">
+    <div class="events-intro">
+      <h2>Plan Your Next Game</h2>
+      <p>Special events and weekly open play at our Webster field, plus milsim events at our Granville field. Event details and tickets are posted as each date gets closer.</p>
+      <div class="events-locations">
+        <span>Webster, MA · Weekly open play</span>
+        <span>Granville, MA · Special events</span>
+      </div>
+    </div>
+
+    <CalendarPanel facebookUrl={facebookEventsUrl} />
+
+    <section class="events-block" id="upcoming" aria-labelledby="special-events-heading">
+      <div class="events-heading">
+        <h2 id="special-events-heading">Special Events</h2>
+        <p>Upcoming games and themed events. Confirm details on Facebook before making the trip.</p>
+      </div>
+      {upcomingEvents.length > 0 ? (
+        <div class="event-list">
+          {upcomingEvents.map((event) => <EventCard event={event} />)}
+        </div>
+      ) : (
+        <div class="events-empty">
+          <h3>No special events posted right now</h3>
+          <p>Check back soon, or follow us on Facebook for the next announcement.</p>
+          <a class="btn btn-secondary" href={facebookEventsUrl} target="_blank" rel="noreferrer noopener">View Facebook Events</a>
+        </div>
+      )}
+    </section>
+
+    <section class="events-block" aria-labelledby="weekly-play-heading">
+      <div class="events-heading">
+        <h2 id="weekly-play-heading">Weekly Open Play</h2>
+        <p>Walk-on airsoft at Webster. No reservation needed; rentals are available in the pro shop.</p>
+      </div>
+      <div class="schedule-grid">
+        {weeklySchedule.map((item) => (
+          <article class="schedule-card">
+            <span class="schedule-day">{item.day}</span>
+            <span class="schedule-time">{item.time}</span>
+            <span class="schedule-price">{item.price}</span>
+            <span class="schedule-note">{item.note} · {item.location}</span>
+          </article>
+        ))}
+      </div>
+      <p class="schedule-footnote">Granville opens for scheduled special events only. Check the event cards above for upcoming dates.</p>
+    </section>
+
+    <section class="events-cta" aria-labelledby="host-event-heading">
+      <div>
+        <h2 id="host-event-heading">Host an Event</h2>
+        <p>Planning a birthday, bachelor party, corporate outing, or private group game? We handle the field, rentals, and party space.</p>
+      </div>
+      <a class="btn btn-primary" href="https://advancedactionsports.square.site/s/appointments" target="_blank" rel="noreferrer noopener">Book a Party</a>
+    </section>
+  </div>
+</section>
+</BaseLayout>
+
+<style>
+  .events-intro {
+    max-width: 760px;
+  }
+  .events-intro p {
+    max-width: 680px;
+  }
+  .events-locations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .events-locations span {
+    padding: 9px 14px;
+    border: 1px solid rgba(155,111,204,0.35);
+    border-radius: 4px;
+    background: rgba(116,64,163,0.16);
+    color: #e8e9ed;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  .events-block {
+    margin-top: 48px;
+  }
+  .events-heading {
+    margin-bottom: 20px;
+  }
+  .events-heading p {
+    max-width: 680px;
+    margin-bottom: 0;
+  }
+  .event-list {
+    display: grid;
+    gap: 14px;
+  }
+  .events-empty {
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    background: rgba(18,16,22,0.72);
+  }
+  .events-empty h3 {
+    margin-bottom: 8px;
+    border: 0;
+    padding: 0;
+    font-size: 24px;
+  }
+  .events-empty p {
+    max-width: 560px;
+    margin-bottom: 18px;
+  }
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .schedule-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    background: rgba(18,16,22,0.72);
+  }
+  .schedule-day {
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .schedule-time {
+    margin-top: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .schedule-price {
+    margin-top: 8px;
+    color: #f0f1f3;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .schedule-note {
+    margin-top: 10px;
+    color: #b7b2bf;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .schedule-footnote {
+    margin-top: 16px;
+    color: #b7b2bf;
+    font-size: 15px;
+  }
+  .events-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 48px;
+    padding: 26px 28px;
+    border: 1px solid rgba(224,164,74,0.32);
+    border-radius: 8px;
+    background: rgba(224,164,74,0.07);
+  }
+  .events-cta h2 {
+    margin-bottom: 8px;
+    padding: 0;
+    border: 0;
+    font-size: clamp(26px, 3vw, 34px);
+  }
+  .events-cta p {
+    max-width: 640px;
+    margin-bottom: 0;
+    font-size: 17px;
+  }
+  .events-cta .btn {
+    flex: 0 0 auto;
+  }
+  @media (max-width: 800px) {
+    .schedule-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 620px) {
+    .events-cta { align-items: flex-start; flex-direction: column; padding: 22px; }
+    .events-cta .btn { width: 100%; }
+  }
+</style>

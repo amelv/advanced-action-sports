@@ -17,6 +17,7 @@ export default function Header({ path = '/' }) {
         </a>
         <nav className="nav-right" aria-label="Visitor links">
           <a href="/milsim/" className={active('milsim')}>Milsim</a>
+          <a href="/events/" className={active('events')}>Events</a>
           <a href="/tickets/" className={active('tickets')}>Tickets</a>
           <div className="nav-dropdown">
             <button type="button" className="nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">Visit</button>

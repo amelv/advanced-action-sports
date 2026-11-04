@@ -1,4 +1,5 @@
 import Weather from '../Weather.jsx';
+import HomeEvents from '../HomeEvents.jsx';
 
 export default function Home() {
   return (
@@ -59,6 +60,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <HomeEvents />
 
       <section className="locations">
         <div className="container">

@@ -15,6 +15,7 @@ export default function Drawer({ path = '/' }) {
           <a href="/gel-blaster/" className={active('gel-blaster')}>Gel-Blaster</a>
           <a href="/nerf-battles/" className={active('nerf-battles')}>Nerf</a>
           <a href="/milsim/" className={active('milsim')}>Milsim</a>
+          <a href="/events/" className={active('events')}>Events</a>
           <a href="/tickets/" className={active('tickets')}>Tickets</a>
           <div className="drawer-section">Visit</div>
           <a href="/memberships/" className={active('memberships')}>Memberships</a>

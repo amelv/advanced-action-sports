@@ -22,38 +22,28 @@ export const weeklySchedule = [
   },
 ];
 
-export const specialEvents = [
-  {
-    id: 'customer-appreciation-night',
-    title: 'Customer Appreciation Night',
-    start: '2026-11-04T16:00:00-05:00',
-    end: '2026-11-04T20:00:00-05:00',
-    location: 'Webster, MA',
-    description: 'Free hot dogs, s’mores, and hot apple cider. Email list members get in for $1.',
-    href: 'https://www.facebook.com/advancedactionsports/upcoming_hosted_events',
-  },
-  {
-    id: 'operation-saving-santa',
-    title: 'Operation Saving Santa 2026',
-    start: '2026-12-05T10:00:00-05:00',
-    end: '2026-12-05T16:00:00-05:00',
-    location: 'Webster, MA',
-    description: 'Team Santa vs Team Elf. $29.99 with an event patch included; rentals $10.',
-    href: 'https://www.facebook.com/advancedactionsports/upcoming_hosted_events',
-  },
-  {
-    id: 'after-christmas-game',
-    title: 'Annual After Christmas Game',
-    start: '2026-12-26T10:00:00-05:00',
-    end: '2026-12-26T16:00:00-05:00',
-    location: 'Webster, MA',
-    description: 'Bring the new gear. $19.99 in advance or $29.99 the day of the event.',
-    href: 'https://www.facebook.com/advancedactionsports/upcoming_hosted_events',
-  },
-];
 
-export function getUpcomingEvents(now = new Date()) {
-  return specialEvents
-    .filter((event) => new Date(event.end) >= now)
-    .sort((a, b) => new Date(a.start) - new Date(b.start));
+const calendarId = 'c_e2eafebe00cd4edadb3af1264a98e9d84e9cd777fba9f55d957be31f7a45487a@group.calendar.google.com';
+
+function calendarEmbed(mode, height) {
+  const params = new URLSearchParams({
+    height: String(height),
+    wkst: '2',
+    ctz: 'America/New_York',
+    mode,
+    showTitle: '0',
+    showPrint: '0',
+    showCalendars: '0',
+    showTz: '0',
+    showTabs: '0',
+    title: 'AAS Events',
+    src: calendarId,
+    color: '#f09300',
+  });
+  return `https://calendar.google.com/calendar/embed?${params}`;
 }
+
+export const calendarEmbeds = {
+  month: calendarEmbed('MONTH', 600),
+  agenda: calendarEmbed('AGENDA', 400),
+};

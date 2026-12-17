@@ -60,6 +60,7 @@ export default function Home() {
         </div>
       </section>
 
+
       <section className="locations">
         <div className="container">
           <h2>Our Locations</h2>

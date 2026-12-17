@@ -1,21 +1,57 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { weeklySchedule, calendarEmbeds } from '../../data/events.js';
+import { weeklySchedule, calendarEmbedUrl } from '../../data/events.js';
 
 const facebookEventsUrl = 'https://www.facebook.com/advancedactionsports/upcoming_hosted_events';
 const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
+
+const faqs = [
+  {
+    q: 'What events are coming up?',
+    a: 'The public calendar above lists upcoming games, open play sessions, and special events. Click any event for details; new dates are added as they are confirmed.',
+  },
+  {
+    q: 'Do I need a reservation for open play?',
+    a: 'Self-equipped walk-on players can join weekly open play without a reservation. For rentals or large groups, call ahead to confirm availability.',
+    link: { href: '/tickets/', label: 'View tickets' },
+  },
+  {
+    q: 'What should I bring?',
+    a: 'Bring boots, weather-appropriate layers, and your own airsoft gear if you have it. Rental equipment is available, and waivers must be signed before play.',
+    link: { href: '/rules/', label: 'Read the rules' },
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.advancedactionsports.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Events', item: 'https://www.advancedactionsports.com/events/' },
+  ],
+};
 ---
 <BaseLayout
-  title="Events | Advanced Action Sports"
-  description="Upcoming airsoft events, milsim games, open play, and special events at Advanced Action Sports in Webster and Granville, Massachusetts."
+  title="Airsoft Events & Open Play | Advanced Action Sports"
+  description="Find upcoming airsoft events, weekly open play, and private group games at Advanced Action Sports in Massachusetts. View the public events calendar."
   canonical="https://www.advancedactionsports.com/events/"
-  ogTitle="Events | Advanced Action Sports"
-  ogDescription="Upcoming events, milsim games, and open play at Advanced Action Sports."
+  ogTitle="Airsoft Events & Open Play | Advanced Action Sports"
+  ogDescription="Upcoming airsoft events, weekly open play, and private group games at Advanced Action Sports."
 >
   <section class="events-masthead">
     <div class="container">
       <h1>Events</h1>
-      <p>Special events, weekly open play, and private games at our Webster and Granville fields.</p>
+      <p>Find upcoming airsoft games, weekly open play, and private group events. Check the calendar for new dates and details.</p>
     </div>
   </section>
 
@@ -24,14 +60,14 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
       <section aria-labelledby="calendar-heading">
         <div class="events-section-head">
           <div>
-            <h2 id="calendar-heading">Calendar</h2>
-            <p>Click any event for time, location, and details.</p>
+            <h2 id="calendar-heading">Upcoming Events</h2>
+            <p>See what&apos;s next on our public calendar. Click an event for time, location, and details.</p>
           </div>
           <a class="events-link" href={facebookEventsUrl} target="_blank" rel="noreferrer noopener">Events on Facebook <span aria-hidden="true">↗</span></a>
         </div>
         <div class="events-calendar-frame">
           <iframe
-            src={calendarEmbeds.month}
+            src={calendarEmbedUrl}
             title="AAS Events public calendar"
             width="100%"
             height="600"
@@ -46,7 +82,7 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
         <div class="events-section-head">
           <div>
             <h2 id="weekly-play-heading">Weekly Open Play</h2>
-            <p>Walk-on airsoft at Webster. No reservation needed; rentals are available in the pro shop.</p>
+            <p>Walk-on airsoft every week. No reservation needed; rentals are available in the pro shop.</p>
           </div>
         </div>
         <div class="schedule-list">
@@ -58,7 +94,7 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
             </div>
           ))}
         </div>
-        <p class="events-footnote">Granville opens for scheduled special events only. Check the calendar above for upcoming dates.</p>
+        <p class="events-footnote">Special events are added to the calendar above as dates are confirmed.</p>
       </section>
 
       <section class="events-private" aria-labelledby="private-heading">
@@ -68,8 +104,35 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
         </div>
         <a class="btn btn-primary" href={bookingUrl} target="_blank" rel="noreferrer noopener">Book a Party</a>
       </section>
+
+      <nav class="events-explore" aria-label="Explore more">
+        <span>Explore</span>
+        <a href="/airsoft/">Airsoft</a>
+        <a href="/milsim/">Advanced Action Milsim</a>
+        <a href="/tickets/">Tickets</a>
+      </nav>
     </div>
   </section>
+
+  <section class="page-faq events-faq" aria-labelledby="event-faq-heading">
+    <div class="container">
+      <h2 id="event-faq-heading">Event FAQ</h2>
+      {faqs.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>
+            {item.a}
+            {item.link && (
+              <> <a href={item.link.href}>{item.link.label}</a></>
+            )}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 </BaseLayout>
 
 <style>
@@ -103,7 +166,7 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
   }
 
   .events-main {
-    padding: 48px 0 76px;
+    padding: 48px 0 60px;
     background: #2d2e33;
   }
   .events-container {
@@ -229,6 +292,46 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
   .events-private .btn {
     flex: 0 0 auto;
   }
+  .events-explore {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+  }
+  .events-explore span {
+    color: #8f8b99;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .events-explore a {
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .events-explore a:hover {
+    color: #fff;
+  }
+  .events-faq {
+    padding: 0 0 64px;
+  }
+  .events-faq h2 {
+    margin-bottom: 28px;
+  }
+  .events-faq details p a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .events-faq details p a:hover {
+    color: #fff;
+  }
 
   @media (max-width: 760px) {
     .events-masthead {
@@ -260,7 +363,7 @@ const bookingUrl = 'https://advancedactionsports.square.site/s/appointments';
       margin-top: -214px;
     }
     .events-main {
-      padding: 36px 0 56px;
+      padding: 36px 0 48px;
     }
     .events-private {
       align-items: flex-start;

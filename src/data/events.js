@@ -24,7 +24,4 @@ function calendarEmbed(mode, height) {
   return `https://calendar.google.com/calendar/embed?${params}`;
 }
 
-export const calendarEmbeds = {
-  month: calendarEmbed('MONTH', 600),
-  agenda: calendarEmbed('AGENDA', 400),
-};
+export const calendarEmbedUrl = calendarEmbed('MONTH', 600);

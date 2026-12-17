@@ -1,27 +1,8 @@
 export const weeklySchedule = [
-  {
-    day: 'Wednesday',
-    time: '4–9 PM',
-    price: '$19.99',
-    location: 'Webster, MA',
-    note: 'Walk-on airsoft, rentals available',
-  },
-  {
-    day: 'Saturday',
-    time: '11 AM–4 PM',
-    price: '$29.99',
-    location: 'Webster, MA',
-    note: 'Walk-on airsoft, rentals available',
-  },
-  {
-    day: 'Sunday',
-    time: '11 AM–4 PM',
-    price: '$29.99',
-    location: 'Webster, MA',
-    note: 'Walk-on airsoft, rentals available',
-  },
+  { day: 'Wednesday', time: '4–9 PM', price: '$19.99' },
+  { day: 'Saturday', time: '11 AM–4 PM', price: '$29.99' },
+  { day: 'Sunday', time: '11 AM–4 PM', price: '$29.99' },
 ];
-
 
 const calendarId = 'c_e2eafebe00cd4edadb3af1264a98e9d84e9cd777fba9f55d957be31f7a45487a@group.calendar.google.com';
 
